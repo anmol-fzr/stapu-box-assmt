@@ -1,7 +1,7 @@
-import { useHeaderHeight } from '@react-navigation/elements';
-import { FlashList } from '@shopify/flash-list';
-import { cssInterop } from 'nativewind';
-import * as React from 'react';
+import { useHeaderHeight } from "@react-navigation/elements";
+import { FlashList } from "@shopify/flash-list";
+import { cssInterop } from "nativewind";
+import * as React from "react";
 import {
   Alert,
   Button as RNButton,
@@ -10,68 +10,72 @@ import {
   Share,
   useWindowDimensions,
   View,
-} from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { SearchBarProps } from 'react-native-screens';
+} from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { SearchBarProps } from "react-native-screens";
 
-import { useActionSheet } from '@expo/react-native-action-sheet';
+import { useActionSheet } from "@expo/react-native-action-sheet";
 
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation } from "@react-navigation/native";
 
-import * as Haptics from 'expo-haptics';
+import * as Haptics from "expo-haptics";
 
-import { ActivityIndicator } from '@/components/nativewindui/ActivityIndicator';
+import { ActivityIndicator } from "@/components/nativewindui/ActivityIndicator";
 
-import { Button } from '@/components/nativewindui/Button';
+import { Button } from "@/components/nativewindui/Button";
 
-import { Icon } from '@/components/nativewindui/Icon';
+import { Icon } from "@/components/nativewindui/Icon";
 
-import { Picker, PickerItem } from '@/components/nativewindui/Picker';
+import { Picker, PickerItem } from "@/components/nativewindui/Picker";
 
-import { ProgressIndicator } from '@/components/nativewindui/ProgressIndicator';
+import { ProgressIndicator } from "@/components/nativewindui/ProgressIndicator";
 
-import { Text } from '@/components/nativewindui/Text';
+import { Text } from "@/components/nativewindui/Text";
 
-import { useColorScheme } from '@/lib/useColorScheme';
-import { COLORS } from '@/theme/colors';
+import { useColorScheme } from "@/lib/useColorScheme";
+import { COLORS } from "@/theme/colors";
+import { navigate } from "expo-router/build/global-state/routing";
+import { Link, useRouter } from "expo-router";
 
 cssInterop(FlashList, {
-  className: 'style',
-  contentContainerClassName: 'contentContainerStyle',
+  className: "style",
+  contentContainerClassName: "contentContainerStyle",
 });
 
 export default function Screen() {
-  const searchValue = useHeaderSearchBar({ hideWhenScrolling: COMPONENTS.length === 0 });
+  const searchValue = useHeaderSearchBar({
+    hideWhenScrolling: COMPONENTS.length === 0,
+  });
+  const router = useRouter();
+
+  // React.useEffect(() => {
+  //   router.navigate({
+  //     to: "/auth/login",
+  //   });
+  // }, []);
 
   const data = searchValue
-    ? COMPONENTS.filter((c) => c.name.toLowerCase().includes(searchValue.toLowerCase()))
+    ? COMPONENTS.filter((c) =>
+        c.name.toLowerCase().includes(searchValue.toLowerCase()),
+      )
     : COMPONENTS;
 
   return (
-    <FlashList
-      contentInsetAdjustmentBehavior="automatic"
-      keyboardShouldPersistTaps="handled"
-      data={data}
-      contentContainerClassName="py-4 android:pb-12"
-      extraData={searchValue}
-      removeClippedSubviews={false} // used for slecting text on android
-      keyExtractor={keyExtractor}
-      ItemSeparatorComponent={renderItemSeparator}
-      renderItem={renderItem}
-      ListEmptyComponent={COMPONENTS.length === 0 ? ListEmptyComponent : undefined}
-    />
+    <Link href="/auth/login">
+      <Text>Login Screen</Text>
+    </Link>
   );
 }
 
 function useHeaderSearchBar(props: SearchBarProps = {}) {
   const { colorScheme, colors } = useColorScheme();
   const navigation = useNavigation();
-  const [search, setSearch] = React.useState('');
+  const [search, setSearch] = React.useState("");
 
   React.useLayoutEffect(() => {
     navigation.setOptions({
       headerSearchBarOptions: {
-        placeholder: 'Search...',
+        placeholder: "Search...",
         textColor: colors.foreground,
         tintColor: colors.primary,
         headerIconColor: colors.foreground,
@@ -97,20 +101,24 @@ function ListEmptyComponent() {
   const height = dimensions.height - headerHeight - insets.bottom - insets.top;
 
   return (
-    <View style={{ height }} className="flex-1 items-center justify-center gap-1 px-12">
+    <View
+      style={{ height }}
+      className="flex-1 items-center justify-center gap-1 px-12"
+    >
       <Icon name="doc.badge.plus" size={42} color={colors.grey} />
       <Text variant="title3" className="pb-1 text-center font-semibold">
         No Components Installed
       </Text>
       <Text color="tertiary" variant="subhead" className="pb-4 text-center">
-        You can install any of the free components from the{' '}
+        You can install any of the free components from the{" "}
         <Text
-          onPress={() => Linking.openURL('https://nativewindui.com')}
+          onPress={() => Linking.openURL("https://nativewindui.com")}
           variant="subhead"
-          className="text-primary">
+          className="text-primary"
+        >
           NativewindUI
         </Text>
-        {' website.'}
+        {" website."}
       </Text>
     </View>
   );
@@ -134,11 +142,19 @@ function renderItem({ item }: { item: ComponentItem }) {
   );
 }
 
-function Card({ children, title }: { children: React.ReactNode; title: string }) {
+function Card({
+  children,
+  title,
+}: {
+  children: React.ReactNode;
+  title: string;
+}) {
   return (
     <View className="px-4">
       <View className="gap-4 rounded-xl border border-border bg-card p-4 pb-6 shadow-sm shadow-black/10 dark:shadow-none">
-        <Text className="text-center text-sm font-medium tracking-wider opacity-60">{title}</Text>
+        <Text className="text-center text-sm font-medium tracking-wider opacity-60">
+          {title}
+        </Text>
         {children}
       </View>
     </View>
@@ -176,7 +192,7 @@ const COMPONENTS: ComponentItem[] = [
   // },
 
   {
-    name: 'Activity Indicator',
+    name: "Activity Indicator",
     component: function ActivityIndicatorExample() {
       return (
         <View className="items-center p-4">
@@ -187,7 +203,7 @@ const COMPONENTS: ComponentItem[] = [
   },
 
   {
-    name: 'Action Sheet',
+    name: "Action Sheet",
     component: function ActionSheetExample() {
       const { colorScheme, colors } = useColorScheme();
       const { showActionSheetWithOptions } = useActionSheet();
@@ -197,7 +213,7 @@ const COMPONENTS: ComponentItem[] = [
           <Button
             variant="secondary"
             onPress={async () => {
-              const options = ['Delete', 'Save', 'Cancel'];
+              const options = ["Delete", "Save", "Cancel"];
               const destructiveButtonIndex = 0;
               const cancelButtonIndex = 2;
 
@@ -207,7 +223,7 @@ const COMPONENTS: ComponentItem[] = [
                   cancelButtonIndex,
                   destructiveButtonIndex,
                   containerStyle: {
-                    backgroundColor: colorScheme === 'dark' ? 'black' : 'white',
+                    backgroundColor: colorScheme === "dark" ? "black" : "white",
                   },
                   textStyle: {
                     color: colors.foreground,
@@ -226,9 +242,10 @@ const COMPONENTS: ComponentItem[] = [
                     case cancelButtonIndex:
                     // Canceled
                   }
-                }
+                },
               );
-            }}>
+            }}
+          >
             <Text>Open action sheet</Text>
           </Button>
         </View>
@@ -237,7 +254,7 @@ const COMPONENTS: ComponentItem[] = [
   },
 
   {
-    name: 'Progress Indicator',
+    name: "Progress Indicator",
     component: function ProgressIndicatorExample() {
       const [progress, setProgress] = React.useState(13);
 
@@ -261,7 +278,7 @@ const COMPONENTS: ComponentItem[] = [
   },
 
   {
-    name: 'Activity View',
+    name: "Activity View",
     component: function ActivityViewExample() {
       return (
         <View className="items-center">
@@ -270,7 +287,7 @@ const COMPONENTS: ComponentItem[] = [
             onPress={async () => {
               try {
                 const result = await Share.share({
-                  message: 'NativewindUI | Native feeling UI with TailwindCSS.',
+                  message: "NativewindUI | Native feeling UI with TailwindCSS.",
                 });
                 if (result.action === Share.sharedAction) {
                   if (result.activityType) {
@@ -284,7 +301,8 @@ const COMPONENTS: ComponentItem[] = [
               } catch (error: any) {
                 Alert.alert(error.message);
               }
-            }}>
+            }}
+          >
             <Text>Share a message</Text>
           </Button>
         </View>
@@ -293,13 +311,16 @@ const COMPONENTS: ComponentItem[] = [
   },
 
   {
-    name: 'Picker',
+    name: "Picker",
     component: function PickerExample() {
       const { colors } = useColorScheme();
-      const [picker, setPicker] = React.useState('blue');
+      const [picker, setPicker] = React.useState("blue");
 
       return (
-        <Picker selectedValue={picker} onValueChange={(itemValue) => setPicker(itemValue)}>
+        <Picker
+          selectedValue={picker}
+          onValueChange={(itemValue) => setPicker(itemValue)}
+        >
           <PickerItem
             label="Red"
             value="red"

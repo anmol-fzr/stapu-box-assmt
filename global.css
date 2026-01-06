@@ -47,7 +47,7 @@
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --background: 0 0 0;
+      --background: 45 46 47;
       --foreground: 255 255 255;
       --card: 21 21 24;
       --card-foreground: 255 255 255;

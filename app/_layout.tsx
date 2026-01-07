@@ -43,7 +43,7 @@ export default function RootLayout() {
     PlusJakartaSans_800ExtraBold,
   });
 
-  const { isAuthenticated } = useUserStore();
+  const isAuthenticated = useUserStore((state) => state.isAuthenticated);
   const segments = useSegments();
   const router = useRouter();
 
@@ -55,14 +55,9 @@ export default function RootLayout() {
 
   useEffect(() => {
     if (!loaded) return;
-
-    const inAuthGroup = segments[0] === "auth";
-
-    if (isAuthenticated && inAuthGroup) {
-      router.replace("/onboarding/summary");
-    } else if (!isAuthenticated && !inAuthGroup) {
-      router.replace("/auth/login");
-    }
+    // if (!isAuthenticated) {
+    //   router.replace("/auth/login");
+    // }
   }, [isAuthenticated, segments, loaded]);
 
   if (!loaded) {

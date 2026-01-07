@@ -10,7 +10,7 @@ SplashScreen.preventAutoHideAsync();
 export default function Index() {
   const [areFontsLoaded, fontLoadError] = useFonts(customFontsToLoad);
 
-  const { isAuthenticated } = useUserStore();
+  const isAuthenticated = useUserStore((state) => state.isAuthenticated);
 
   useEffect(() => {
     if (areFontsLoaded || fontLoadError) {

@@ -1,11 +1,10 @@
 import { Button } from "@/components/nativewindui/Button";
-import { Icon } from "@/components/nativewindui/Icon";
 import { useColorScheme } from "@/lib/useColorScheme";
 import { useUserStore } from "@/store/store";
-import { Picker } from "@react-native-picker/picker";
+import { Picker, PickerItem } from "@/components/nativewindui/Picker";
 import { useRouter } from "expo-router";
 import * as React from "react";
-import { Platform, Text, TouchableOpacity, View } from "react-native";
+import { Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const PLAYING_STATUS_OPTIONS = [
@@ -44,63 +43,58 @@ export function PreferencesScreen() {
             <Text className="text-[15px] font-medium text-foreground">
               Playing Status
             </Text>
-            <View className="h-[52px] justify-center rounded-xl bg-card border border-border px-0">
-              <Picker
-                selectedValue={playingStatus}
-                onValueChange={(itemValue) =>
-                  setUserDetails({ playingStatus: itemValue })
-                }
-                style={{ color: colors.foreground }}
-                dropdownIconColor={colors.foreground}
-              >
-                <Picker.Item
-                  label="Select Playing Status"
-                  value=""
-                  color="#8E8E93"
-                  enabled={false}
+            <Picker
+              selectedValue={playingStatus}
+              onValueChange={(itemValue) =>
+                setUserDetails({ playingStatus: itemValue })
+              }
+              dropdownIconColor={colors.foreground}
+              className="h-[52px] justify-center rounded-xl bg-card border border-border px-0"
+            >
+              <PickerItem
+                label="Select Playing Status"
+                value=""
+                color="#8E8E93"
+                enabled={false}
+              />
+              {PLAYING_STATUS_OPTIONS.map((opt) => (
+                <PickerItem
+                  key={opt.value}
+                  label={opt.label}
+                  value={opt.value}
+                  color={colors.foreground}
                 />
-                {PLAYING_STATUS_OPTIONS.map((opt) => (
-                  <Picker.Item
-                    key={opt.value}
-                    label={opt.label}
-                    value={opt.value}
-                    color={colors.foreground}
-                  />
-                ))}
-              </Picker>
-            </View>
+              ))}
+            </Picker>
           </View>
-
 
           <View className="gap-2">
             <Text className="text-[15px] font-medium text-foreground">
               Sport you like<Text className="text-primary">*</Text>
             </Text>
-            <View className="h-[52px] justify-center rounded-xl bg-card border border-border px-0">
-              <Picker
-                selectedValue={favoriteSport}
-                onValueChange={(itemValue) =>
-                  setUserDetails({ favoriteSport: itemValue })
-                }
-                style={{ color: colors.foreground }}
-                dropdownIconColor={colors.foreground}
-              >
-                <Picker.Item
-                  label="Select Sport"
-                  value=""
-                  color="#8E8E93"
-                  enabled={false}
+            <Picker
+              selectedValue={favoriteSport}
+              onValueChange={(itemValue) =>
+                setUserDetails({ favoriteSport: itemValue })
+              }
+              dropdownIconColor={colors.foreground}
+              className="h-[52px] justify-center rounded-xl bg-card border border-border px-0"
+            >
+              <PickerItem
+                label="Select Sport"
+                value=""
+                color="#8E8E93"
+                enabled={false}
+              />
+              {SPORT_OPTIONS.map((opt) => (
+                <PickerItem
+                  key={opt.value}
+                  label={opt.label}
+                  value={opt.value}
+                  color={colors.foreground}
                 />
-                {SPORT_OPTIONS.map((opt) => (
-                  <Picker.Item
-                    key={opt.value}
-                    label={opt.label}
-                    value={opt.value}
-                    color={colors.foreground}
-                  />
-                ))}
-              </Picker>
-            </View>
+              ))}
+            </Picker>
           </View>
         </View>
 

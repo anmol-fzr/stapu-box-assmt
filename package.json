@@ -18,7 +18,6 @@
     "@react-native-picker/picker": "2.11.1",
     "@react-navigation/native": "^7.1.26",
     "@rn-primitives/slot": "^1.2.0",
-    "@shopify/flash-list": "2.0.2",
     "@tanstack/react-query": "^5.90.16",
     "axios": "^1.13.2",
     "class-variance-authority": "^0.7.1",

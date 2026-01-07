@@ -67,9 +67,9 @@ const buttonTextVariants = cva("font-medium", {
     size: {
       none: "",
       icon: "",
-      sm: "text-[15px] leading-5",
-      md: "text-[16px] leading-7",
-      lg: "text-[17px] leading-7",
+      sm: "text-[18px] leading-5",
+      md: "text-[20px] leading-7",
+      lg: "text-[24px] leading-7",
     },
   },
   defaultVariants: {
@@ -132,8 +132,12 @@ function Button({
 }: ButtonProps) {
   const { colorScheme } = useColorScheme();
 
+  const textClass = props.disabled
+    ? cn(buttonTextVariants({ variant, size }), "text-muted-foreground")
+    : buttonTextVariants({ variant, size });
+
   return (
-    <TextClassContext.Provider value={buttonTextVariants({ variant, size })}>
+    <TextClassContext.Provider value={textClass}>
       <Root
         className={Platform.select({
           ios: undefined,
@@ -145,8 +149,8 @@ function Button({
       >
         <Pressable
           className={cn(
-            props.disabled && "opacity-50",
             buttonVariants({ variant, size, className }),
+            props.disabled && "bg-muted opacity-100"
           )}
           style={style}
           android_ripple={ANDROID_RIPPLE[colorScheme][variant]}

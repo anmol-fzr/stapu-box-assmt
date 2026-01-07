@@ -9,7 +9,7 @@ import {
   Platform,
   TouchableOpacity,
 } from "react-native";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useUserStore } from "@/store/store";
 import { useSendOtp } from "../hooks/mutations";
 import { useColorScheme } from "@/lib/useColorScheme";
@@ -21,19 +21,19 @@ export function LoginScreen() {
   const { colors } = useColorScheme();
   const router = useRouter();
 
-  if (isAuthenticated) {
-    router.replace("/onboarding/summary");
-  }
+  useEffect(() => {
+    if (isAuthenticated) {
+      router.replace("/onboarding/summary");
+    }
+  }, [isAuthenticated, router]);
 
   const isValidMobile = /^[0-9]{10}$/.test(mobile);
 
   const handleSendOtp = () => {
     if (isValidMobile) {
-      sendOtpAsync({ mobile })
-        .then(() => {
-          router.navigate({ pathname: "/auth/verify-otp", params: { mobile } });
-        })
-        .catch((err) => {});
+      sendOtpAsync({ mobile }).then(() => {
+        router.navigate({ pathname: "/auth/verify-otp", params: { mobile } });
+      });
     }
   };
 
@@ -65,13 +65,14 @@ export function LoginScreen() {
             className="flex-1 h-[52px] rounded-xl bg-card border border-border px-4 text-foreground text-[17px]"
             value={mobile}
             onChangeText={setMobile}
+            onEndEditing={handleSendOtp}
             keyboardType="number-pad"
             maxLength={10}
           />
         </View>
 
         <Button
-          //disabled={!isValidMobile || isPending}
+          disabled={!isValidMobile || isPending}
           onPress={handleSendOtp}
           size="lg"
         >

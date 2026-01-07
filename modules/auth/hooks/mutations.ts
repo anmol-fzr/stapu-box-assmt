@@ -1,10 +1,25 @@
 import { useMutation } from "@tanstack/react-query";
 import { AUTH } from "../api";
 import { useUserStore } from "@/store/store";
+import { useId } from "react";
+import { toast } from "sonner-native";
 
 export const useSendOtp = () => {
+  const id = useId();
+
   const { mutate, mutateAsync, ...rest } = useMutation({
     mutationFn: AUTH.SEND_OTP,
+    onMutate() {
+      toast.loading("Sending OTP ...", { id });
+    },
+    onSuccess(data) {
+      const message = data?.data?.[0]?.message ?? "OTP Sent Successfully";
+      toast.success(message, { id });
+    },
+    onError(data) {
+      const message = data?.message ?? "Unable to Send OTP";
+      toast.error(message, { id });
+    },
   });
 
   return { sendOtp: mutate, sendOtpAsync: mutateAsync, ...rest };
@@ -12,25 +27,63 @@ export const useSendOtp = () => {
 
 export const useVerifyOtp = () => {
   const { setToken } = useUserStore();
-  const { mutate, mutateAsync, ...rest } = useMutation({
-    mutationFn: AUTH.VERIFY_OTP,
-    onSuccess: (data) => {
-      // Assuming data.data[0].token is the path, adjust based on actual API response structure
-      // IResVerifyOtp is IResData<{token: string...}[]>
-      const token = data.data?.[0]?.token;
-      if (token) {
-        setToken(token);
-      }
-    }
-  });
+  const id = useId();
 
-  return { verifyOtp: mutate, verifyOtpAsync: mutateAsync, ...rest };
+  const { mutate, mutateAsync, isPending, isError, error, ...rest } =
+    useMutation({
+      mutationFn: AUTH.VERIFY_OTP,
+      onMutate() {
+        toast.loading("Verifying OTP ...", { id });
+      },
+      onSuccess(data) {
+        const message = data?.data?.[0]?.message ?? "OTP Verified Successfully";
+
+        const token = data?.data?.[0]?.token;
+        if (token) {
+          setToken(token);
+        }
+        toast.success(message, { id });
+      },
+      onError(error) {
+        console.log(error);
+
+        const message = error?.message ?? "Unable to Verify OTP";
+        toast.error(message, { id });
+      },
+    });
+
+  return {
+    verifyOtp: mutate,
+    verifyOtpAsync: mutateAsync,
+    isVerifyPending: isPending,
+    isVerifyError: isError,
+    verifyError: error,
+    ...rest,
+  };
 };
 
 export const useResendOtp = () => {
-  const { mutate, mutateAsync, ...rest } = useMutation({
+  const id = useId();
+
+  const { mutate, mutateAsync, isPending, ...rest } = useMutation({
     mutationFn: AUTH.RESEND_OTP,
+    onMutate() {
+      toast.loading("Sending OTP ...", { id });
+    },
+    onSuccess(data) {
+      const message = data?.data?.[0]?.message ?? "OTP Sent Successfully";
+      toast.success(message, { id });
+    },
+    onError(data) {
+      const message = data?.message ?? "Unable to Send OTP";
+      toast.error(message, { id });
+    },
   });
 
-  return { resendOtp: mutate, resendOtpAsync: mutateAsync, ...rest };
+  return {
+    resendOtp: mutate,
+    resendOtpAsync: mutateAsync,
+    isResendPending: isPending,
+    ...rest,
+  };
 };
